@@ -13,6 +13,29 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Auto-Unzip & Organize Project Files
+        run: |
+          mkdir -p project_src
+          unzip -o .github/workflows/booyah_esports_step1.zip -d project_src/
+          unzip -o .github/workflows/booyah_esports_step2.zip -d project_src/
+          unzip -o .github/workflows/booyah_esports_step3.zip -d project_src/
+          
+          # Find where app/ folder was extracted
+          APP_DIR=$(find project_src -type d -name "app" | head -n 1)
+          ROOT_DIR=$(dirname "$APP_DIR")
+          echo "Detected Project Root: $ROOT_DIR"
+          
+          # Move all extracted files to repo root
+          cp -rn "$ROOT_DIR"/* .
+          
+          # Place google-services.json and ic_logo.png in exact Android paths
+          cp -f .github/workflows/google-services.json app/google-services.json
+          mkdir -p app/src/main/res/drawable
+          cp -f .github/workflows/ic_logo.png app/src/main/res/drawable/ic_logo.png
+          
+          ls -la
+          ls -la app/
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -33,3 +56,4 @@ jobs:
           name: BOOYAH-ESPORTS-v1.0
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+          
