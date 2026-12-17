@@ -29,6 +29,10 @@ jobs:
           mkdir -p app/src/main/res/drawable
           rm -f app/src/main/res/drawable/ic_logo.*
           cp -f .github/workflows/ic_logo.png app/src/main/res/drawable/ic_logo.png
+          
+          # Fix SoundManager TONE_DTMF_POUND reference
+          sed -i 's/TONE_DTMF_POUND/ToneGenerator.TONE_DTMF_POUND/g' app/src/main/java/com/booyahesports/app/utils/SoundManager.kt
+          sed -i 's/ToneGenerator.ToneGenerator.TONE_DTMF_POUND/ToneGenerator.TONE_DTMF_POUND/g' app/src/main/java/com/booyahesports/app/utils/SoundManager.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
